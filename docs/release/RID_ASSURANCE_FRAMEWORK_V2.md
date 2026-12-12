@@ -38,7 +38,9 @@ Each requirement and gate uses one of these states:
 
 A CONDITIONAL status cannot waive a mandatory safety, retention, transaction-integrity, evidence-integrity, authorization, or artifact-provenance control while the affected capability remains accessible. A critical defect in an available supported capability is FAIL. A feature exclusion cannot convert a known defect into PASS; it can only remove that feature from the supported claim after enforceable exclusion is demonstrated.
 
-The initial machine-readable register is `raf-status.json`. It is a PENDING template only: workflows must never auto-promote a gate, and a human-reviewed evidence record tied to the exact candidate is required for every status change. CDSA claim statuses are maintained in the scientific claim register; historical S1–S6 statuses remain archived and unchanged.\n\nEvery requirement record must contain:
+The initial machine-readable register is `raf-status.json`. It is a PENDING template only: workflows must never auto-promote a gate, and a human-reviewed evidence record tied to the exact candidate is required for every status change. CDSA claim statuses are maintained in the scientific claim register; historical S1–S6 statuses remain archived and unchanged.
+
+Every requirement record must contain:
 
 - Stable requirement ID and gate ID.
 - Claim, feature, exact supported scope, and assumptions.
