@@ -48,7 +48,7 @@ The following records remain in place as historical material:
 - `validation/S4_EFFICIENCY_PROTOCOL.md`
 - `validation/S5_OPERATIONAL_RISK_PROTOCOL.md`
 - `validation/S6_CROSS_DOMAIN_PROTOCOL.md`
-- `../release/RID_V2_RELEASE_READINESS.md` (historical audit snapshots; consult this archive for the current scientific disposition)
+- `../../release/RID_V2_RELEASE_READINESS.md` (historical audit snapshots; consult this archive for the current scientific disposition)
 
 These documents are not active experiment authorizations. Existing code and tests are retained where they serve the software API, regression coverage, mathematical utilities, or reproducibility.
 
