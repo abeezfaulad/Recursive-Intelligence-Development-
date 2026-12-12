@@ -3,11 +3,11 @@
 **Status:** Initial mapping; all gate statuses PENDING
 **Date:** 2026-12-12
 **Framework:** [RID Assurance Framework](RID_ASSURANCE_FRAMEWORK_V2.md)
-**Crosswalk:** [S1–S6 to RAF evidence crosswalk](RID_S1_S6_TO_RAF_CROSSWALK.md)
+**Crosswalk:** [CDSA and RAF evidence crosswalk](RID_S1_S6_TO_RAF_CROSSWALK.md)
 
 ## 1. Purpose and interpretation
 
-RAF is a separate RIDPy software qualification programme. S1–S6 remain the sequential RID Architecture scientific acceptance programme. This register maps candidate evidence; a reference is not a pass.
+RAF is the RIDPy software qualification programme. CDSA is the active RID Architecture scientific claim-assurance programme and replaces S1–S6 as the V2 acceptance structure. The original S1–S6 records remain historical and unchanged. This register maps candidate software evidence; a reference is not a pass.
 
 No RAF gate is passed by this register. No scientific status is changed by this register. Every item must be rechecked against an exact candidate SHA and immutable evidence artifact before it can support a gate decision.
 
@@ -43,7 +43,7 @@ Every artifact mapped into RAF must receive exactly one primary classification:
 | Classification | Meaning | Permitted use |
 |---|---|---|
 | SOFTWARE-ONLY | Tests implementation, contracts, packaging, transactions, or operational behavior | May support specified RAF requirements; cannot support scientific outcomes |
-| SCIENTIFIC-ONLY | Experiment under an S1–S6 scientific protocol | May support only the corresponding scientific milestone; not a substitute for software contract tests |
+| SCIENTIFIC-ONLY | Evidence evaluated against a bounded CDSA claim and frozen protocol | May support only the corresponding claim; not a substitute for software contract tests |
 | SHARED-INFRASTRUCTURE | A reusable primitive such as a deterministic executor, ledger, or run-manifest tool | May support a narrowly named software invariant; scientific use still requires its own protocol and validation |
 | PROHIBITED-REUSE | Retired, consumed, unlicensed, exposed, contaminated, or otherwise disqualified evidence/data | Must not be used to qualify either programme or manufacture a new result |
 
@@ -62,7 +62,7 @@ Each record must also identify source commit, artifact digest, command/procedure
 
 ## 6. Evidence and exclusion rules
 
-- Preserve original S1–S6 files, protocols, datasets, and outcome records; do not rename or rewrite them as RAF outcomes.
+- Preserve original S1–S6 files, protocols, datasets, and outcome records as historical evidence; do not rewrite them as RAF outcomes or retroactively convert them into CDSA passes.
 - Do not use scientific findings to pass a software gate or software tests to pass a scientific milestone.
 - Do not reuse retired, consumed, unlicensed, exposed, or disqualified data.
 - Map evidence to immutable commits and artifact digests.
