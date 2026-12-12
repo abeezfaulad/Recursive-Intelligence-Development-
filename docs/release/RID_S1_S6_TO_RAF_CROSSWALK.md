@@ -1,59 +1,51 @@
-# RID scientific S1–S6 and RIDPy RAF — authority and evidence crosswalk
+# RID Architecture CDSA and RIDPy RAF — authority and evidence crosswalk
 
-**Status:** Proposed migration control; no milestone or RAF gate passed by this document
-**Purpose:** Prevent the RIDPy software assurance programme from being confused with RID Architecture scientific validation.
+**Status:** Proposed migration control; no scientific claim or software gate passed by this document.
 
-## 1. Two independent acceptance programmes
+## 1. Three distinct records
 
-| Programme | Owner of the question | Acceptance framework | What passing means |
-|---|---|---|---|
-| RID Architecture scientific research | Do the research hypotheses hold under valid, independent, reproducible experiments? | Sequential S1–S6 protocols | Only the corresponding scientific claim is supported |
-| RIDPy software engineering | Does the software satisfy its declared mathematical, behavioral, persistence, safety, compatibility, and release contracts? | RAF-1 through RAF-6 | Only the declared software scope is qualified |
+| Area | Governing framework | Question answered |
+|---|---|---|
+| RID Architecture scientific research | Claim-Driven Scientific Assurance (CDSA) | Which bounded research claims are supported by what evidence? |
+| RIDPy software qualification | RID Assurance Framework (RAF) | Does the package satisfy its declared software, safety, compatibility, and release contracts? |
+| Historical research programme | S1–S6 archive | What was previously attempted, measured, and concluded? |
 
-Passing RAF does not pass S1–S6. Passing an S1–S6 experiment does not prove package correctness, persistence integrity, compatibility, or release provenance.
+CDSA replaces S1–S6 as the active V2 scientific acceptance framework. RAF remains separate and does not adjudicate scientific claims. Neither framework can pass the other.
 
-## 2. Scientific milestone preservation
+## 2. Historical S1–S6 disposition
 
-| Scientific milestone | Original purpose | Status retained by this migration | Software evidence that may be shared | Evidence that must not be substituted |
-|---|---|---|---|---|
-| S1 | Future-task few-shot adaptation | NOT PASSED | Adapter/API contracts, synthetic integration smoke tests, executor invariants | Synthetic tests or package tests cannot establish positive unseen-task transfer |
-| S2 | Knowledge retention | NOT PASSED; mixed/negative evidence remains as recorded | Per-task storage, transaction, rollback, and retention-invariant tests | A software retention transaction cannot turn prior scientific retention results positive |
-| S3 | Relational structure and FLIS attribution | NOT PASSED; synthetic-only evidence remains synthetic | Exact finite-set kernel identities and implementation conformance tests | Synthetic attribution or narrow FLIS certificates cannot establish general scientific attribution |
-| S4 | Sample/resource efficiency | NOT PASSED; exploratory evidence remains exploratory | Runtime/resource instrumentation and reproducible benchmark harness tests | Engineering timings do not establish scientific sample/compute efficiency |
-| S5 | Uncertainty, harmful-update control, useful coverage | NOT PASSED | Fail-closed controls, ledger integrity, audit logging, fault-injection tests | Storage tests or universal abstention do not establish calibrated harmful-admission risk with useful coverage |
-| S6 | Cross-domain generalization and independent replication | NOT PASSED; protocol/exploratory evidence remains as recorded | Cross-platform/package reproducibility tooling | Software compatibility does not establish cross-domain generalization or independent replication |
+S1–S6 are retired as active V2 acceptance gates. Their original protocols, issues, datasets, source revisions, results, analysis, discussions, and status histories remain preserved as historical records. They are not deleted, rewritten, or retroactively converted into CDSA claim passes.
 
-The exact scientific protocols, dependencies, data restrictions, and milestone labels remain governed by the existing S1–S6 research documents. This crosswalk does not alter them.
+| Historical milestone | Candidate CDSA claim | Historical limitation that must remain visible |
+|---|---|---|
+| S1 future-task adaptation | RID-C-002 | Prior development result did not demonstrate superiority; holdout restrictions remain |
+| S2 knowledge retention | RID-C-003 | Prior retention evidence remains mixed/negative; transaction correctness is not scientific retention |
+| S3 structural attribution / FLIS | RID-C-001, RID-C-004 | Synthetic-only attribution remains synthetic; general FLIS F-13 remains unsupported |
+| S4 sample/resource efficiency | RID-C-005 | Exploratory efficiency evidence remains exploratory |
+| S5 uncertainty / harmful-update control | RID-C-006 | Fail-closed tests do not establish calibrated harmful-admission risk with useful coverage |
+| S6 cross-domain generalization / replication | RID-C-007 | Protocol or exploratory work is not independent replication |
 
-## 3. Evidence classification rules
+The mapping is an index for claim-level review, not a status transfer. Evidence can be excluded as prohibited reuse, retained as exploratory, classified as mixed or inconclusive, or used as counterevidence.
 
-Every item mapped between programmes must be labelled:
+## 3. Evidence boundaries
 
-- **SOFTWARE-ONLY:** supports a specified RAF engineering requirement only.
-- **SCIENTIFIC-ONLY:** supports a specified S1–S6 research claim only.
-- **SHARED-INFRASTRUCTURE:** a primitive can be inspected by both programmes, but each programme must independently validate the property it relies on.
-- **PROHIBITED-REUSE:** evidence or data retired, consumed, unlicensed, exposed, contaminated, or otherwise disqualified; no reuse to manufacture a pass.
+- **SOFTWARE-ONLY:** may support applicable RAF requirements and narrowly scoped CDSA D2/D3 claims; it cannot establish empirical effectiveness or transfer.
+- **SCIENTIFIC:** may support a CDSA claim only when the protocol, population, estimand, provenance, and review match that claim.
+- **SHARED-INFRASTRUCTURE:** a primitive may serve both programmes, but each programme must independently validate the property it relies on.
+- **PROHIBITED-REUSE:** retired, consumed, unlicensed, exposed, contaminated, or otherwise disqualified evidence/data cannot be reused to manufacture confirmatory support.
 
-Classification must be recorded with immutable source SHA, artifact digest, exact procedure, environment, date, provenance, and reviewer. A classification is not a validity finding or a pass.
+Every evidence record must identify immutable source revision, artifact digest, procedure, environment, data/protocol identity, provenance, reviewer, and limitations.
 
 ## 4. Non-transferable conclusions
 
-The following inferences are prohibited:
+1. RAF software tests do not establish scientific superiority or future-task transfer.
+2. Database atomicity does not establish scientific knowledge retention.
+3. Finite-set FLIS implementation tests do not establish general scientific attribution.
+4. Engineering runtime measurements do not establish scientific sample/compute efficiency.
+5. Fail-closed or audit tests do not establish calibrated harmful-admission risk and useful coverage.
+6. Cross-platform package compatibility does not establish cross-domain generalization or independent replication.
+7. A supported scientific claim does not waive a software defect, security issue, or release-control failure.
 
-1. RAF-1 mathematical claim review does not establish S1 transfer benefit.
-2. RAF-3 database correctness does not establish S2 scientific retention benefit.
-3. RAF-2 finite-set FLIS kernel tests do not establish S3 real-data attribution.
-4. RAF-4 runtime measurements do not establish S4 scientific efficiency.
-5. RAF-5 fail-closed or audit tests do not establish S5 calibrated risk and useful coverage.
-6. RAF-6 reproducible packaging does not establish S6 cross-domain replication.
-7. A scientific result does not waive a software defect, security issue, or release-control failure.
+## 5. Authority and migration
 
-## 5. Prohibited reuse and status integrity
-
-Retired, consumed, unlicensed, previously exposed, contaminated, or otherwise disqualified data and holdouts remain prohibited for fresh confirmatory use. A new dataset name, transformed copy, or new software test does not restore independence.
-
-No S1–S6 status may be edited as part of RAF adoption. Any future scientific status change must follow the original scientific protocol and independent review. Any RAF status change must be tied to an exact RIDPy candidate and its own evidence bundle.
-
-## 6. Authority statement
-
-RAF adds a software assurance programme; it does not replace, supersede, reorder, or modify S1–S6. The two programmes have separate acceptance authorities, evidence records, reviewers, and release/claim consequences.
+The CDSA framework and migration record define the active scientific claim process. The original S1–S6 artifacts remain historical. RAF governs only RIDPy software/release qualification. No claim or gate is passed by migration, and no merge, tag, release, or publication is authorized by this crosswalk.
