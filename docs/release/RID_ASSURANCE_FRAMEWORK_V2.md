@@ -3,18 +3,19 @@
 **Status:** Proposed acceptance standard; not approved and no gate passed
 **Scope:** RIDPy V2 software qualification only
 **Introduced:** 2026-12-12
-**Authority boundary:** RAF is independent of the RID Architecture S1–S6 scientific programme
+**Authority boundary:** RAF is the RIDPy software/release assurance programme; CDSA is the separate RID Architecture scientific claim-assurance programme.
 
 ## 1. Purpose and authority
 
 The RID Assurance Framework (RAF) defines evidence required to qualify RIDPy software for a precisely declared release scope. It evaluates whether the shipped software satisfies its mathematical and behavioral contracts, preserves protected state, handles failures safely, and can be reproduced and distributed with trustworthy provenance.
 
-RID has two independent acceptance programmes:
+RID has two independent active assurance programmes and one preserved historical programme:
 
-- **RID Architecture scientific programme:** S1–S6 evaluate the research hypotheses and retain their original protocols, sequential dependencies, datasets, results, and status labels.
+- **RID Architecture scientific programme:** CDSA specifies and evaluates bounded research claims through evidence dimensions D1–D7. CDSA replaces S1–S6 as the active V2 scientific acceptance framework.
 - **RIDPy software programme:** RAF-1 through RAF-6 evaluate software correctness, engineering behavior, operational controls, compatibility, and release integrity.
+- **Historical S1–S6 archive:** original protocols, dependencies, datasets, results, and status histories remain preserved and are not rewritten or deleted.
 
-Neither programme can approve, replace, or imply passage of the other. RAF does not supersede, rename, reorder, or modify S1–S6. A software test of a retention invariant is not a positive S2 scientific result; synthetic FLIS tests are not S3 scientific validation; software coverage tests are not S5 calibrated harmful-admission evidence.
+Neither active programme can approve, replace, or imply passage of the other. RAF does not adjudicate scientific claims; CDSA does not qualify a package release. Software tests of retention invariants do not establish scientific retention benefit; synthetic FLIS tests do not establish general scientific attribution.
 
 ## 2. Non-negotiable boundaries
 
@@ -37,7 +38,7 @@ Each requirement and gate uses one of these states:
 
 A CONDITIONAL status cannot waive a mandatory safety, retention, transaction-integrity, evidence-integrity, authorization, or artifact-provenance control while the affected capability remains accessible. A critical defect in an available supported capability is FAIL. A feature exclusion cannot convert a known defect into PASS; it can only remove that feature from the supported claim after enforceable exclusion is demonstrated.
 
-The initial machine-readable register is `raf-status.json`. It is a PENDING template only: workflows must never auto-promote a gate, and a human-reviewed evidence record tied to the exact candidate is required for every status change. Scientific S1–S6 statuses are maintained separately.\n\nEvery requirement record must contain:
+The initial machine-readable register is `raf-status.json`. It is a PENDING template only: workflows must never auto-promote a gate, and a human-reviewed evidence record tied to the exact candidate is required for every status change. CDSA claim statuses are maintained in the scientific claim register; historical S1–S6 statuses remain archived and unchanged.\n\nEvery requirement record must contain:
 
 - Stable requirement ID and gate ID.
 - Claim, feature, exact supported scope, and assumptions.
@@ -123,7 +124,7 @@ Use four non-interchangeable evidence labels:
 - **FUNCTIONAL:** documented inputs, outputs, state transitions, errors, and invariants work.
 - **ENGINEERING:** runtime, resource use, reliability, compatibility, and operational behavior are measured.
 - **SYNTHETIC:** evaluated on generated or controlled data; conclusions are limited to that setup.
-- **SCIENTIFIC:** evaluated under the relevant S1–S6 research protocol; only the scientific programme may assign the scientific milestone status.
+- **SCIENTIFIC:** evaluated under a frozen CDSA claim protocol; only claim-level adjudication may assign a CDSA status. Historical S1–S6 records remain immutable.
 
 Mandatory requirements:
 
@@ -233,10 +234,10 @@ For release-critical requirements:
 
 ## 8. Separate scientific programme and migration
 
-S1–S6 remain the sequential RID Architecture scientific acceptance programme. Their original protocols, evidence, dataset restrictions, findings, failures, mixed outcomes, and unresolved dependencies remain authoritative. RAF adds a separate RIDPy software qualification programme.
+CDSA is the active RID Architecture scientific claim-assurance framework and replaces S1–S6 as the V2 acceptance structure. The original S1–S6 protocols, evidence, dataset restrictions, findings, failures, mixed outcomes, and unresolved dependencies remain preserved as historical records. RAF remains the separate RIDPy software qualification programme.
 
-Use the [S1–S6 to RAF crosswalk](RID_S1_S6_TO_RAF_CROSSWALK.md), [mathematical claim register](RID_MATHEMATICAL_CLAIM_REGISTER.md), [threat model](RID_THREAT_MODEL.md), and [support matrix](RIDPY_V2_SUPPORT_MATRIX.md) to make evidence boundaries and scope explicit. Each evidence item is classified as software-only, scientific-only, shared infrastructure, or prohibited for reuse. No retired, consumed, unlicensed, exposed, or otherwise disqualified evaluation data may be reused to manufacture a software or scientific pass.
+Use the [CDSA framework](../research/RID_CDSA_FRAMEWORK_V2.md), [CDSA claim register](../research/RID_CDSA_CLAIM_REGISTER.md), [CDSA migration record](../research/RID_S1_S6_TO_CDSA_MIGRATION.md), [CDSA/RAF crosswalk](RID_S1_S6_TO_RAF_CROSSWALK.md), [mathematical claim register](RID_MATHEMATICAL_CLAIM_REGISTER.md), [threat model](RID_THREAT_MODEL.md), and [support matrix](RIDPY_V2_SUPPORT_MATRIX.md) to make evidence boundaries and scope explicit. Each evidence item is classified as software-only, scientific-only, shared infrastructure, or prohibited for reuse. No retired, consumed, unlicensed, exposed, or otherwise disqualified evaluation data may be reused to manufacture a software or scientific pass.
 
 ## 9. Initial status
 
-RAF is proposed and has not been adopted. No RAF gate is passed by this document. All gate and requirement statuses begin PENDING until verified against one exact candidate. Issue #176 remains a known RAF-3 blocker for sequential SQLite per-task retention. General FLIS F-13 remains open; narrow certificates must not be generalized. S1–S6 statuses remain unchanged.
+RAF is proposed and has not been adopted. No RAF gate is passed by this document. All gate and requirement statuses begin PENDING until verified against one exact candidate. Issue #176 remains a known RAF-3 blocker for sequential SQLite per-task retention. General FLIS F-13 remains open; narrow certificates must not be generalized. CDSA claims begin without supported status; historical S1–S6 statuses remain unchanged in the archive.
