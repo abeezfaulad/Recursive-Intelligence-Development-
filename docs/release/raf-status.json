@@ -29,6 +29,6 @@
     "A workflow result must not automatically change a gate status.",
     "Every evidence item must identify an immutable artifact and exact candidate.",
     "CONDITIONAL is permitted only for technically excluded and disclosed scope; it cannot waive a mandatory control for an available capability.",
-    "Scientific S1-S6 statuses are maintained separately and must never be copied into RAF gate statuses."
+    "CDSA claim statuses are maintained separately and must never be copied into RAF gate statuses. Historical S1-S6 records remain immutable."
   ]
 }
