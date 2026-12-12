@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "framework": "Claim-Driven Scientific Assurance",
+  "framework_version": "2.0",
+  "record_type": "evidence_record",
+  "required_fields": {
+    "evidence_id": "stable unique identifier",
+    "claim_id": "stable claim identifier",
+    "claim_version": "version of the bounded claim tested",
+    "dimension": "D1|D2|D3|D4|D5|D6|D7",
+    "evidence_class": "FORMAL|CONFORMANCE|BEHAVIORAL|EMPIRICAL|TRANSFER|RETENTION|REPRODUCIBILITY",
+    "source": {
+      "repository": "owner/name",
+      "commit_sha": "immutable source commit",
+      "tree_sha": "immutable source tree",
+      "paths": ["repository-relative paths"]
+    },
+    "protocol": {
+      "protocol_id": "stable protocol identifier",
+      "protocol_digest": "digest of frozen protocol",
+      "command_or_procedure": "exact reproducible procedure",
+      "environment": "runtime, dependencies, hardware and relevant configuration"
+    },
+    "data": {
+      "dataset_identity": "dataset/version/split identity",
+      "provenance": "source, license, access restrictions and custodian",
+      "sampling_unit": "independent unit relevant to inference",
+      "split_role": "development|validation|confirmatory|external_replication|not_applicable"
+    },
+    "analysis": {
+      "estimand_or_proof_obligation": "precise quantity or proposition",
+      "baseline_or_reference": "matched comparator or formal reference",
+      "uncertainty_method": "method and assumptions, or not_applicable",
+      "practical_threshold": "predeclared threshold, or not_applicable",
+      "deviations": ["all deviations from frozen protocol"]
+    },
+    "result": {
+      "disposition": "SUPPORTS|CONTRADICTS|MIXED|INCONCLUSIVE|EXPLORATORY",
+      "raw_artifact_uri": "durable evidence location",
+      "artifact_digest": "cryptographic digest",
+      "summary": "bounded result summary",
+      "limitations": ["known limitations and alternative explanations"]
+    },
+    "review": {
+      "reviewer": "human reviewer identity",
+      "expertise": "relevant competence",
+      "independence_and_conflicts": "independence assessment and conflicts",
+      "scope": "artifacts and methods inspected",
+      "date": "ISO-8601 date",
+      "disposition": "ACCEPT|REVISE|REJECT|NOT_REVIEWED"
+    },
+    "recorded_at": "ISO-8601 timestamp",
+    "supersedes": null
+  },
+  "rules": [
+    "Evidence records are append-only; corrections create a new record and preserve the superseded record.",
+    "Never store credentials, secrets, or restricted raw data in public evidence records.",
+    "A digest establishes byte identity, not source authenticity or scientific validity.",
+    "A workflow pass cannot promote a claim status.",
+    "Missing evidence is not negative evidence; contradictory valid evidence must remain visible.",
+    "Confirmatory outcomes must not be accessed before protocol freeze."
+  ]
+}
